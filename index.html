@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect – College Management Portal (Demo)</title>
+  <meta name="description" content="CampusConnect: demo engineering college portal with departments, courses, faculty, events, notices and admissions.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="demo-bar">Frontend demonstration · All colleges, people, events and numbers are fictional · No real database or submissions</div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo"><span class="logo-mark">🎓</span> Campus<span>Connect</span></a>
+      <nav id="navLinks" class="nav-links" aria-label="Main">
+        <a href="#home" data-sec="home">Home</a>
+        <a href="#about" data-sec="about">About</a>
+        <div class="dropdown" id="acadDrop" data-group="departments courses faculty">
+          <button type="button" class="drop-btn" aria-haspopup="true" aria-expanded="false">Academics ▾</button>
+          <div class="drop-menu"><a href="#departments" data-sec="departments">Departments</a><a href="#courses" data-sec="courses">Courses</a><a href="#faculty" data-sec="faculty">Faculty</a></div>
+        </div>
+        <a href="#students" data-sec="students">Students</a>
+        <a href="#events" data-sec="events">Events</a>
+        <a href="#notices" data-sec="notices">Notices</a>
+        <a href="#gallery" data-sec="gallery">Gallery</a>
+        <a href="#contact" data-sec="contact">Contact</a>
+        <a href="#admission" class="btn btn-gold nav-cta">Admission</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+        <button id="menuBtn" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="pill">Autonomous Engineering College · Sample Institution</span>
+          <h1>Empowering Minds. Building Futures.</h1>
+          <p>CampusConnect College of Engineering combines rigorous academics, industry-ready skills and a vibrant campus life to prepare tomorrow's engineers and innovators.</p>
+          <div class="btn-row"><a href="#departments" class="btn btn-gold">Explore Departments</a><a href="#admission" class="btn btn-light">Apply Now</a></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><img id="heroImg" alt=""></div>
+      </div>
+      <div class="container"><div id="statGrid" class="stat-grid"></div><p class="tiny on-dark">Statistics are sample demonstration values (edit them in <code>SITE_STATS</code> in script.js).</p></div>
+    </section>
+
+    <section id="about" class="container section">
+      <div class="two-col">
+        <div class="about-img"><img id="aboutImg" alt="Illustration of the campus main building"></div>
+        <div>
+          <span class="eyebrow">About the College</span><h2>A tradition of academic excellence</h2>
+          <p class="lead">CampusConnect College of Engineering is a fictional institution created for this demo. It illustrates how an engineering college can present its programmes, people and campus life online.</p>
+          <div class="mv"><div class="card"><h3>🎯 Vision</h3><p>To be a centre of excellence in technical education, research and innovation that serves society.</p></div>
+            <div class="card"><h3>🚀 Mission</h3><p>To provide outcome-based education, nurture ethical leaders and collaborate with industry.</p></div></div>
+          <div id="aboutMore" class="about-more" hidden>
+            <h3>History</h3><p>Founded in 1998 with three departments, the college has grown into a multi-disciplinary campus with eight departments, modern laboratories and an active research culture.</p>
+            <h3>Infrastructure &amp; facilities</h3><ul class="ticks"><li>Smart classrooms and seminar halls</li><li>Well-equipped laboratories and innovation centre</li><li>Central library with digital resources</li><li>Sports complex, hostels and cafeteria</li></ul>
+            <h3>Why choose our college?</h3><ul class="ticks"><li>Experienced, research-active faculty</li><li>Strong industry partnerships and placement training</li><li>Project-based learning and hackathons</li><li>Vibrant clubs, events and student support</li></ul>
+          </div>
+          <button id="readMore" class="btn btn-navy" aria-expanded="false" aria-controls="aboutMore">Read More</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="departments" class="section alt"><div class="container">
+      <span class="eyebrow">Academics</span><h2>Our Departments</h2><p class="muted sub">Eight departments offering UG and PG programmes (fictional).</p>
+      <div id="deptGrid" class="grid grid-4"></div></div></section>
+
+    <section id="courses" class="container section">
+      <span class="eyebrow">Programmes</span><h2>Courses Offered</h2><p class="muted sub">Search and filter our academic programmes.</p>
+      <div class="filters f4">
+        <input id="courseSearch" type="search" placeholder="🔍 Search courses" aria-label="Search courses">
+        <select id="courseDept" aria-label="Filter by department"></select>
+        <select id="courseDegree" aria-label="Filter by degree type"></select>
+        <button id="courseReset" class="btn btn-outline">Reset Filters</button>
+      </div>
+      <p id="courseCount" class="muted small" aria-live="polite"></p>
+      <div id="courseGrid" class="grid grid-4"></div>
+    </section>
+
+    <section id="faculty" class="section alt"><div class="container">
+      <span class="eyebrow">Our People</span><h2>Faculty</h2><p class="muted sub">Fictional faculty profiles for demonstration.</p>
+      <div id="facultyChips" class="chips"></div><p id="facultyCount" class="muted small"></p>
+      <div id="facultyGrid" class="grid grid-4"></div></div></section>
+
+    <section id="students" class="container section">
+      <span class="eyebrow">Student Life</span><h2>Student Highlights</h2><p class="muted sub">Achievements of fictional students.</p>
+      <div id="studentChips" class="chips"></div><p id="studentCount" class="muted small"></p>
+      <div id="studentGrid" class="grid grid-4"></div>
+    </section>
+
+    <section id="events" class="section alt"><div class="container">
+      <span class="eyebrow">Campus Life</span><h2>Campus Events</h2><p class="muted sub">Dates are generated relative to today so the demo always has upcoming and past events.</p>
+      <div class="filters f2"><input id="eventSearch" type="search" placeholder="🔍 Search events" aria-label="Search events"><div id="eventChips" class="chips"></div></div>
+      <p id="eventCount" class="muted small" aria-live="polite"></p>
+      <div id="eventGrid" class="grid grid-3"></div></div></section>
+
+    <section id="notices" class="container section">
+      <span class="eyebrow">Announcements</span><h2>Notice Board</h2>
+      <div class="filters f2"><input id="noticeSearch" type="search" placeholder="🔍 Search notices" aria-label="Search notices"><div id="noticeChips" class="chips"></div></div>
+      <div id="noticeList" class="notice-list" aria-live="polite"></div>
+    </section>
+
+    <section id="admission" class="section alt"><div class="container">
+      <span class="eyebrow">Join Us</span><h2>Admissions</h2>
+      <p class="notice">ℹ️ <b>Demo only.</b> The enquiry form works in your browser and does not send anything to a real college.</p>
+      <div class="adm-grid">
+        <div>
+          <div class="card pad"><h3>Admission Process</h3><ol id="stepList" class="steps"></ol></div>
+          <div class="card pad"><h3>Eligibility</h3><ul id="eligList" class="ticks"></ul></div>
+          <div class="card pad"><h3>Important Dates <small class="muted">(sample)</small></h3><table class="dates"><tbody id="dateRows"></tbody></table></div>
+          <div class="card pad"><h3>Courses available</h3><p id="admCourses" class="muted small"></p></div>
+        </div>
+        <div>
+          <form id="enquiryForm" class="card form" novalidate>
+            <h3>Online Enquiry Form</h3>
+            <label>Student Name *<input name="ename" autocomplete="name"><small class="err"></small></label>
+            <label>Email *<input name="eemail" type="email" autocomplete="email"><small class="err"></small></label>
+            <label>Phone Number *<input name="ephone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile"><small class="err"></small></label>
+            <label>Interested Department *<select name="edept" id="enqDept"></select><small class="err"></small></label>
+            <label>Qualification *<select name="equal"><option value="">Select qualification</option><option>12th Standard (HSC)</option><option>Diploma</option><option>B.E. / B.Tech (for PG)</option><option>Other</option></select><small class="err"></small></label>
+            <label>Message *<textarea name="emsg" rows="3"></textarea><small class="err"></small></label>
+            <button class="btn btn-gold block" type="submit">Submit Enquiry</button>
+            <p id="enqOk" class="ok-msg" role="status" hidden></p>
+          </form>
+          <h3 class="faq-h">Frequently Asked Questions</h3>
+          <div id="faqList" class="faq"></div>
+        </div>
+      </div></div></section>
+
+    <section id="gallery" class="container section">
+      <span class="eyebrow">Campus Tour</span><h2>Gallery</h2><p class="muted sub">Illustrative sample images – replace them with real photos in <code>GALLERY</code>.</p>
+      <div id="galleryChips" class="chips"></div>
+      <div id="galleryGrid" class="gallery"></div>
+    </section>
+
+    <section id="contact" class="section alt"><div class="container">
+      <span class="eyebrow">Get in Touch</span><h2>Contact Us</h2>
+      <div class="two-col top">
+        <div>
+          <ul class="contact-list"><li>📍 100 University Road, Sample City – 600001</li><li>📞 +91 90000 00000</li><li>✉️ info@campusconnect-demo.example</li><li>🕘 Mon–Fri, 9:00 AM – 4:30 PM</li></ul>
+          <div class="map" role="img" aria-label="Sample map placeholder"><div class="pin">📍</div><span>Sample map placeholder – not a real location</span></div>
+        </div>
+        <form id="contactForm" class="card form" novalidate>
+          <label>Name *<input name="cname"><small class="err"></small></label>
+          <label>Email *<input name="cemail" type="email"><small class="err"></small></label>
+          <label>Subject *<input name="csubject"><small class="err"></small></label>
+          <label>Message *<textarea name="cmsg" rows="4"></textarea><small class="err"></small></label>
+          <button class="btn btn-navy block" type="submit">Send Message</button>
+          <p id="contactOk" class="ok-msg" role="status" hidden>✓ Thank you! Your message was recorded in this demo – nothing was actually sent.</p>
+        </form>
+      </div></div></section>
+  </main>
+
+  <footer class="footer"><div class="container foot-grid">
+    <div><a href="#home" class="logo"><span class="logo-mark">🎓</span> Campus<span>Connect</span></a><p class="small">Demo college portal built with HTML, CSS and vanilla JavaScript.</p>
+      <div class="social"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">𝕏</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="LinkedIn">in</a></div></div>
+    <div><h4>Quick Links</h4><a href="#about">About</a><a href="#departments">Departments</a><a href="#courses">Courses</a><a href="#faculty">Faculty</a><a href="#admission">Admission</a></div>
+    <div><h4>Campus Life</h4><a href="#students">Students</a><a href="#events">Events</a><a href="#notices">Notices</a><a href="#gallery">Gallery</a></div>
+    <div><h4>Contact</h4><p class="small">100 University Road, Sample City<br>+91 90000 00000<br>info@campusconnect-demo.example</p></div>
+  </div><p class="copy">© 2026 CampusConnect (demo). Fictional content – not a real institution.</p></footer>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="icon-btn modal-x" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button id="lbClose" class="lb-btn lb-close" aria-label="Close">✕</button>
+    <button id="lbPrev" class="lb-btn lb-prev" aria-label="Previous image">‹</button>
+    <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button id="lbNext" class="lb-btn lb-next" aria-label="Next image">›</button>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <button id="toTop" class="to-top" aria-label="Back to top" hidden>↑</button>
+</body>
+</html>
